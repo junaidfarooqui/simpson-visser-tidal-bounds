@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+fig1_survival.pdf
+!paper/fig1_survival.pdf
+.DS_Store

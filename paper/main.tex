@@ -1,0 +1,345 @@
+\documentclass[aps,prd,onecolumn,nofootinbib,superscriptaddress]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,hyperref}
+\newcommand{\Msun}{M_\odot}
+
+\begin{document}
+
+\title{Tidal survivability bounds and exterior degeneracy of Simpson--Visser black bounces,\\
+with an estimate for the AOS transition surface}
+
+\author{Junaid Farooqui}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-4990-255X}{0009-0006-4990-255X}}
+\affiliation{Independent researcher}
+
+\date{\today}
+
+\begin{abstract}
+Regular black-hole geometries replace the central singularity by a bounce into a new region.
+We ask what minimum bounce scale is required for an extended test body to cross the bounce while the tidal acceleration across it stays below a prescribed limit, and what that requirement implies for observations outside the horizon.
+For the Simpson--Visser black bounce we show that, for every radial geodesic with energy per unit mass $E$ that reaches the throat, the largest tidal eigenvalue along the whole path is attained at the throat and equals $\max\left[m/a^3,\ |2m/a^3+(E^2-1)/a^2|\right]$.
+For $E=1$ and a limit of $10\,g$ across 2\,m, this gives a minimum throat $a_s = (2GML/g_{\rm lim})^{1/3} \propto M^{1/3}$, i.e.\ $a_s/m \propto M^{-2/3}$; $a_s \approx 2.9\times10^{8}$\,m for Sgr~A$^*$.
+Within this non-rotating family the bound can be met in the black-bounce regime only for $M > M_c(E)$, with $M_c(1) \approx 1.45\times10^{4}\,\Msun$.
+In areal coordinates the Simpson--Visser $g_{tt}$ is exactly Schwarzschild, so the geometric shadow boundary, photon sphere, ISCO and circular-orbit frequencies are unchanged.
+The remaining exterior deviations scale as $(a/m)^2$.
+At the \emph{minimum} admissible throat $a=a_s$, the eikonal photon-orbit Lyapunov exponent shifts by a fraction $\propto M^{-4/3}$, $\sim10^{-4}$ for Sgr~A$^*$, far below current sensitivity; larger admissible throats give larger deviations.
+We quantify the null-energy-condition violation outside the horizon with the volume integral quantifier, in two volume measures.
+For comparison, the Ashtekar--Olmedo--Singh effective interior has a mass-independent, Planckian curvature at its transition surface, where the local tidal eigenvalue exceeds the assumed bound by about 87 orders of magnitude; our independent calculation reproduces the corrected curvature coefficients of the AOS Note Added.
+Finally, we state a conditional proposition: a theory that forbids stationary solutions wherever a Schwarzschild-calibrated curvature scale exceeds a threshold low enough to meet the bound cannot reproduce the Schwarzschild exterior of a neutron star out to $\sim2\times10^{3}$\,km.
+These results are conditional bounds for test bodies under an assumed acceleration limit, not statements about biological survival.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+
+The Penrose singularity theorem~\cite{Penrose1965} guarantees geodesic incompleteness inside trapped regions if the null energy condition (NEC) holds.
+Regular black holes evade it by violating the NEC, through an effective quantum-gravity stress tensor or by assumption~\cite{Bardeen1968,Hayward2006,FMM1989,AOS2018a,AOS2018b,SV2019}.
+In many such models the would-be singularity is replaced by a bounce into a white-hole region or a new asymptotic region.
+Tidal forces in black-bounce spacetimes have been computed~\cite{Arora2024,Crispim2025}, including stellar disruption~\cite{Silva2026}, and survival limits for human observers have been studied in Kerr~\cite{Lhost2026}.
+
+We ask a narrow question:
+\emph{what minimum bounce scale satisfies a prescribed tidal-acceleration bound for a body crossing a regular black-hole interior, and what observable consequences follow outside the horizon?}
+To our knowledge an explicit bound of this kind, together with its exterior implications, has not been given.
+We do not claim that such crossings occur.
+
+\paragraph*{Assumptions about the traveller.}
+The body is a test body: its stress-energy is neglected, it follows a timelike geodesic, it does not interact non-gravitationally with whatever matter supports the geometry, and the effective metric is taken at face value along its path.
+Geodesic continuation through the bounce is a property of the geometry; it does not by itself establish the survival of a physical organism.
+
+\paragraph*{Tidal-acceleration bound.}
+For a body of length $L$ along a unit spacelike direction $\hat e$ orthogonal to the four-velocity, the geodesic-deviation acceleration is $c^2 L\,\mathcal{K}$ with $\mathcal{K} = -R_{\hat e\hat 0\hat e\hat 0}$.
+We require
+\begin{equation}
+|\mathcal{K}| \le K_s \equiv \frac{g_{\rm lim}}{c^2 L} \approx 5.5\times10^{-16}\ \mathrm{m^{-2}}
+\qquad (g_{\rm lim} = 10\,g,\ L = 2\,\mathrm{m}),
+\label{eq:Ks}
+\end{equation}
+a curvature radius of about $4\times10^{7}$\,m.
+This is an instantaneous bound on differential acceleration, valid when $L$ is small compared with the curvature radius; it ignores accumulated deformation and exposure time.
+All scalings below hold for any $g_{\rm lim}$ and $L$.
+We use $G=c=1$ and $m = GM/c^2$ except where SI values are quoted.
+
+\paragraph*{Classical baseline.}
+In Schwarzschild the largest tidal eigenvalue at the horizon is $1/(4m^2)$, so the bound holds there only for $m \ge 1/(2\sqrt{K_s})$, i.e.\ $M \ge M_c \approx 1.45\times10^{4}\,\Msun$.
+The maximum proper time from horizon to singularity is $\pi GM/c^3$: 66.5\,s for Sgr~A$^*$ ($4.3\times10^{6}\,\Msun$) and 27.9\,h for M87$^*$ ($6.5\times10^{9}\,\Msun$).
+
+%=====================================================================
+\section{Simpson--Visser black bounce}
+\label{sec:sv}
+
+The metric~\cite{SV2019}
+\begin{equation}
+ds^2 = -f\,dt^2 + \frac{dr^2}{f} + (r^2+a^2)\,d\Omega^2,\qquad f = 1 - \frac{2m}{\sqrt{r^2+a^2}},
+\end{equation}
+with $r\in(-\infty,\infty)$, is a black bounce for $0<a<2m$ (horizons at $r=\pm\sqrt{4m^2-a^2}$, spacelike throat at $r=0$), a one-way wormhole with an extremal null throat for $a=2m$, and a traversable wormhole for $a>2m$.
+Evaluating the curvature of Ref.~\cite{SV2019} at the throat gives $R(0) = 2(3m-a)/a^3$ and $K(0) = 4(3a^2-8am+9m^2)/a^6$.
+The NEC combination is $\rho + p_r = -a^2 f / [4\pi (r^2+a^2)^2]$, negative wherever $f>0$.
+
+\paragraph*{Tides for general radial geodesics.}
+For radial geodesics with conserved energy per unit mass $E$, the tidal eigenvalues are
+\begin{equation}
+\mathcal{K}_{\rm rad} = \frac{m(2r^2-a^2)}{(r^2+a^2)^{5/2}},\qquad
+\mathcal{K}_{\rm ang} = -\frac{m(r^2-2a^2)}{(r^2+a^2)^{5/2}} + \frac{a^2(E^2-1)}{(r^2+a^2)^2}.
+\label{eq:tides}
+\end{equation}
+These agree with the general-$E$ expressions of Ref.~\cite{Crispim2025}, written there in the areal radius; the radial eigenvalue is independent of $E$; for $E=1$ both agree with Ref.~\cite{Arora2024}, and for $a\to0$ they reduce to the Schwarzschild values $2m/r^3$ and $-m/r^3$.
+At the throat, $\mathcal{K}_{\rm rad}(0) = -m/a^3$ and $\mathcal{K}_{\rm ang}(0) = 2m/a^3 + (E^2-1)/a^2$.
+We define the path maximum
+$\mathcal{K}_{\max}(E,a,m) = \sup_{\rm path}\max\{|\mathcal{K}_{\rm rad}|,|\mathcal{K}_{\rm ang}|\}$
+over the accessible part of the radial geodesic.
+
+\paragraph*{Proposition 1.}
+Let $\beta = (1-E^2)a/m$. A radial geodesic from outside crosses the throat if and only if $\beta<2$ (for $E<1$ it turns at $\sqrt{r^2+a^2}=2m/(1-E^2)$; for $\beta=2$, possible only in the wormhole branch $a>2m$, $E^2-f<0$ for all $r\neq0$, and the only such geodesic sits at the throat). In the black-bounce regime $a<2m$, $\beta<2$ holds for every $E$. For every crossing geodesic,
+\begin{equation}
+\mathcal{K}_{\max}(E,a,m) = \frac{m}{a^3}\,\max\big(1,\,|2-\beta|\big) = \max\left[\frac{m}{a^3},\ \left|\frac{2m}{a^3}+\frac{E^2-1}{a^2}\right|\right],
+\label{eq:prop1}
+\end{equation}
+i.e.\ the throat is the worst point of the path.
+\emph{Proof sketch.} With $\sqrt{r^2+a^2}=ay$, $y\ge1$, one has $a^3\mathcal{K}_{\rm rad}/m = h(y) = (2y^2-3)/y^5$ and $a^3\mathcal{K}_{\rm ang}/m = g(y) = (3-y^2)/y^5 - \beta/y^4$, so $\mathcal{K}_{\max}a^3/m$ depends on $\beta$ only.
+(i) $h(1)=-1$ and the only other extremum, at $y^2=5/2$, is $0.202$, so $|h|\le1$.
+(ii) For $\beta\le0$, $(3-y^2)/y^5\le2$ and $|\beta|/y^4\le|\beta|$ give $g\le g(1)=2-\beta$, and $g\ge-0.036$.
+(iii) For $0<\beta<2$, $g'$ has a single positive zero and $g\to0^-$, so $\max g = g(1)$; and $g\ge-(y+3)(y-1)/y^5\ge-0.35$.
+In all cases the supremum is $\max(1,|2-\beta|)$, attained at $y=1$. A brute-force maximisation over the accessible range for $\beta\in[-10^3,2)$ agrees to machine precision.
+
+In the black-bounce regime $\beta<2$, so $2-\beta>0$; the radial eigenvalue dominates only for slow infall with $(1-E^2)a>m$, which happens only near $M_c$.
+Since $\mathcal{K}_{\max}$ decreases monotonically in $a$, the bound~(\ref{eq:Ks}) is equivalent to $a\ge a_s(E,M)$, the root of $\mathcal{K}_{\max}=K_s$.
+For $E=1$ it gives
+\begin{equation}
+a \ \ge\ a_s = \left(\frac{2m}{K_s}\right)^{1/3} = \left(\frac{2GML}{g_{\rm lim}}\right)^{1/3} \ \propto\ M^{1/3},
+\qquad \frac{a_s}{m}\propto M^{-2/3}.
+\label{eq:as}
+\end{equation}
+Numerically $a_s = 2.9\times10^{8}$\,m ($a_s/m = 0.045$) for Sgr~A$^*$ and $3.3\times10^{9}$\,m ($a_s/m = 3.4\times10^{-4}$) for M87$^*$.
+For Sgr~A$^*$, Eq.~(\ref{eq:prop1}) changes $a_s$ by $-0.6\%$ for $E=0.5$ (released from rest at $\sqrt{r^2+a^2} = 2.7m$), $+2\%$ for $E=2$, $+18\%$ for $E=5$ and $+68\%$ for $E=10$.
+For $E\gg1$ the second term dominates and $a_s\to E/\sqrt{K_s}$, independent of $M$.
+The $E=1$ value is therefore representative unless the traveller is ultra-relativistic.
+A Planck-scale throat, $a\sim\ell_P$, gives a formal tidal eigenvalue corresponding to $\sim10^{130}\,g$ at Sgr~A$^*$, far outside the regime where Eq.~(\ref{eq:Ks}) applies.
+
+At $a=2m$, $\beta=2(1-E^2)$ and Eq.~(\ref{eq:prop1}) gives $\mathcal{K}_{\max}=\max(1,2E^2)/(8m^2)$.
+Hence the bound can be met with $a<2m$ (a black bounce) if and only if $M>M_c(E)$, where
+\begin{equation}
+M_c(E) = \max\!\big(1/\sqrt2,\,E\big)\,M_c,\qquad M_c = \frac{c^2}{2G\sqrt{K_s}} \approx 1.45\times10^{4}\,\Msun .
+\end{equation}
+At $M=M_c(E)$ the minimum admissible throat is the extremal null throat $a=2m$.
+$M_c$ equals the classical horizon bound, since both come from the tidal limit at radius $\sim2m$.
+For $M\le M_c(E)$ the bound cannot be met in the black-bounce regime; it requires the null-throat or horizonless wormhole branch.
+Figure~\ref{fig:surv}(a) shows the resulting parameter space.
+
+\paragraph*{NEC violation.}
+We use the volume integral quantifier~\cite{VKD2003} $I = \int(\rho+p_r)\,dV$ over \emph{one} static exterior, $r>r_H$.
+With the coordinate volume element $dV = 4\pi(r^2+a^2)\,dr$ we find $|I| \simeq a^2/(4m)$ for $a\ll m$.
+With the proper volume element on a constant-$t$ slice, $dV = 4\pi(r^2+a^2)f^{-1/2}dr$, we find $|I| \simeq a^2/(3m)$; the ratio is $4/3$ to better than $1\%$ for $a/m\le0.5$.
+Both exteriors together double these values.
+In mass units, at $a=a_s$ for one exterior, the coordinate measure gives $2.2\times10^{3}\,\Msun$ for Sgr~A$^*$ and $1.9\times10^{2}\,\Msun$ for M87$^*$, scaling as $M^{-1/3}$.
+Since $I$ combines energy density and radial pressure, it measures the size of the NEC violation, not the rest mass of any particular substance.
+We integrate over the static exterior because only there is $\partial_t$ timelike, so that $\rho$ and $p_r$ have their usual meaning for static observers; inside the horizon $r$ is a time coordinate and the same expression is no longer a volume integral on a spatial slice.
+The exterior integral therefore quantifies NEC violation in that region only; it is not an estimate of the total resources needed to build or maintain the spacetime.
+Nor does a volume integral by itself establish consistency with quantum energy inequalities, which require a specified quantum field, sampling function and observer worldline.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fig1_survival.pdf}
+\caption{(a) Simpson--Visser parameter space. Shading is for radial infall with $E=1$: below the solid line $a<a_s$ (Eq.~\ref{eq:as}) and the tidal bound fails; between it and $a=2m$ (dashed) the bound holds in the black-bounce regime; above $a=2m$ the geometry is horizonless, and $a=2m$ itself is the null-throat case. The regimes meet at $M_c\approx1.45\times10^{4}\,\Msun$. Blue curves show $a_s(E)/m$ from Eq.~(\ref{eq:prop1}) for $E=0.5$, 2 and 10. (b) Fractional shift of the eikonal photon-orbit Lyapunov exponent for $E=1$. The solid line is the value at the minimum throat $a=a_s$, scaling as $M^{-4/3}$; the band shows the range spanned by all admissible black bounces, $a_s\le a<2m$. The dotted line marks a typical current precision of order 10\%.}
+\label{fig:surv}
+\end{figure}
+
+%=====================================================================
+\section{Exterior degeneracy}
+\label{sec:ext}
+
+With the areal radius $R = \sqrt{r^2+a^2}$ ($r>0$),
+\begin{equation}
+ds^2 = -\Big(1-\frac{2m}{R}\Big)dt^2 + \frac{dR^2}{(1-2m/R)(1-a^2/R^2)} + R^2 d\Omega^2 .
+\end{equation}
+Since $g_{tt}$ is exactly Schwarzschild in terms of $R$, every quantity fixed by $g_{tt}$ and $R$ alone is unchanged: the photon sphere $R=3m$ and the critical impact parameter $3\sqrt3\,m$ (the geometric shadow boundary), circular geodesics, the ISCO, circular-orbit frequencies and static redshifts.
+Observed images also depend on emission, absorption and viewing geometry, which we do not model.
+Deviations enter only through $h = 1 - a^2/R^2$ in $g_{RR}$.
+To leading order, with each formula checked by direct numerical integration:
+\begin{itemize}
+\item weak light deflection: $\delta\alpha = \pi a^2/(4b^2)$, in agreement with Ref.~\cite{Nascimento2020};
+\item periapsis advance per orbit: $\delta\Delta\varphi = \pi a^2(1+e^2/2)/p^2$, for semi-latus rectum $p$ and eccentricity $e$;
+\item eikonal quasinormal modes~\cite{Cardoso2009}: ${\rm Re}\,\omega = (\ell+\tfrac12)/(3\sqrt3\, m)$ is unchanged, and the Lyapunov exponent is
+$\lambda = \sqrt{1-a^2/9m^2}\,/\,(3\sqrt3\, m)$~\cite{Churilova2020}, so $\delta\lambda/\lambda \simeq -a^2/(18m^2)$;
+\item the strong-deflection logarithmic coefficient is multiplied by $(1-a^2/9m^2)^{-1/2}$.
+\end{itemize}
+The Lyapunov exponent is a property of the unstable photon orbit; it approximates the damping of high-$\ell$ modes and is not a prediction for the observed $\ell=2$ gravitational ringdown.
+The tidal bound only requires $a\ge a_s$; it does not fix $a=a_s$.
+At the \emph{minimum} throat $a=a_s$, $|\delta\lambda/\lambda| \propto M^{-4/3}$ [Fig.~\ref{fig:surv}(b)]: $1.1\times10^{-4}$ for Sgr~A$^*$ and $6.5\times10^{-9}$ for M87$^*$.
+Larger admissible throats give larger deviations, up to $1-\sqrt{5}/3\approx0.25$ as $a\to2m$.
+For the star S2 (semi-major axis $\approx1031$\,AU, $e=0.885$~\cite{GRAVITY2020}), the extra periapsis advance is $3\times10^{-10}$\,rad per orbit, a fraction $9\times10^{-8}$ of the general-relativistic value.
+
+\paragraph*{Comparison with observations.}
+Current precision is of order ten percent:
+the Sgr~A$^*$ shadow size agrees with Schwarzschild to $\delta=-0.08\pm0.09$ (68\%)~\cite{EHT2022};
+the S2 precession is $f_{\rm SP}=1.10\pm0.19$ times the general-relativistic value~\cite{GRAVITY2020};
+and ringdown frequency and damping deviations of stellar-mass remnants are bounded at the $\sim$10--20\% level (90\%)~\cite{LVK_TGR}.
+For supermassive black holes, a Simpson--Visser throat near the minimum $a_s$ is therefore observationally degenerate with Schwarzschild for these observables: a throat that meets the tidal bound \emph{can} be invisible from outside. Larger throats produce greater deviations in observables sensitive to $g_{RR}$, and whether they are detectable depends on measurement precision; the geometric shadow boundary is unchanged throughout the black-bounce branch.
+Two caveats limit this statement.
+First, the eikonal formulas apply at large $\ell$, while observed ringdowns are dominated by $\ell=2$; since the Simpson--Visser matter source is unspecified, its $\ell=2$ perturbation equations are not unique.
+Second, real black holes rotate.
+
+We do not claim that stellar-mass ringdowns exclude survivable throats in general.
+Within the non-rotating Simpson--Visser family, the bound cannot be met with a horizon below $M_c$.
+Whether observed remnants exclude the corresponding wormhole branch requires rotating models and a perturbation theory that we do not have.
+
+%=====================================================================
+\section{AOS effective interior: an order-of-magnitude estimate}
+\label{sec:aos}
+
+For comparison we consider the Ashtekar--Olmedo--Singh (AOS) effective interior~\cite{AOS2018a,AOS2018b}, a Kantowski--Sachs geometry whose implementation is specified in Appendix~\ref{app:aos}.
+Its curvature at the transition surface $\mathcal{T}$ is fixed by the area gap $\Delta$ and is independent of mass to leading order in large $m$.
+For a comoving geodesic the tidal eigenvalues are $(d^2 a_i/d\tau^2)/a_i$ for the scale factors $a_i$, and at $\mathcal{T}$ they are of order $\pi/(\gamma^2\Delta)\sim\ell_P^{-2}$.
+The largest is the angular eigenvalue $8\pi/(\gamma^2\Delta) = 2/(\sqrt3\,\gamma^3\ell_P^2)\approx3.3\times10^{71}\,\mathrm{m^{-2}}$.
+The robust statement is that this local eigenvalue exceeds $K_s$ by about 87 orders of magnitude, so the transition surface fails the bound for every mass.
+Multiplying by $c^2L$ with $L=2$\,m gives $\sim6\times10^{87}\,g$, but this is only a \emph{formal conversion} of the local quantity, not a calculated force on a body: the curvature radius at $\mathcal{T}$ is Planckian, so the geodesic-deviation approximation does not hold across two metres.
+The proper time from horizon to $\mathcal{T}$ is $0.99\,\pi GM/c^3$ for $1\,\Msun$, Sgr~A$^*$ and M87$^*$.
+For the metric functions and parameter prescriptions of Appendix~\ref{app:aos}, we obtain the limiting coefficients $R=18\pi/(\gamma^2\Delta)$ and $K=708\pi^2/(\gamma^4\Delta^2)$.
+These agree with the corrected values in the Note Added to Ref.~\cite{AOS2018a} (arXiv v4), which replace the originally published $16\pi/(\gamma^2\Delta)$ and $768\pi^2/(\gamma^4\Delta^2)$; our calculation is an independent consistency check of that correction.
+It does not affect the tidal estimate, which is set by the angular eigenvalue on which both agree.
+
+%=====================================================================
+\section{Observational tension for unconditional curvature thresholds}
+\label{sec:nogo}
+
+The previous sections suggest asking which mechanisms could produce a bounce scale satisfying Eq.~(\ref{eq:as}).
+We consider one specific class and state precisely what follows for it.
+
+\paragraph*{Curvature scale.}
+We use the Schwarzschild-calibrated curvature scale
+$X \equiv (R_{abcd}R^{abcd}/12)^{1/2}$, defined wherever $R_{abcd}R^{abcd}\ge0$.
+In Schwarzschild, $X = 2m/r^3$ equals the largest tidal eigenvalue seen by radially moving observers.
+This identification holds only in geometries and for observers where it has been established: in general Lorentzian spacetimes the Kretschmann scalar can be negative, and some gravitational-wave spacetimes have vanishing polynomial invariants but nonzero tides.
+
+\paragraph*{Class $\mathcal{C}$.}
+A theory is in class $\mathcal{C}$ if it agrees with general relativity wherever $X<X_*$, for a universal threshold $X_*$, and admits no stationary vacuum configuration in which $X>X_*$ on an open region (the new dynamics are activated there, whatever they are).
+If the bounce in a static vacuum interior is triggered in this way, a traveller who meets the bound~(\ref{eq:Ks}) in the region still described by general relativity requires $X_*\lesssim K_s$.
+
+\paragraph*{Proposition 2.}
+\emph{A theory in class $\mathcal{C}$ with $X_*\le K_s$ cannot reproduce the stationary Schwarzschild exterior of a neutron star of mass $M$ at radii $r<r_* = (2m/X_*)^{1/3}$.}
+This follows directly from $X=2m/r^3$.
+For $M=1.4\,\Msun$ and $X_*=K_s$, $r_*\approx1.96\times10^{6}$\,m: about 160 radii of a 12\,km star.
+At the surface itself $X \approx 2.4\times10^{-9}$\,m$^{-2}$, about $4\times10^{6}K_s$.
+We do not extend this to density-triggered bounces: density and tidal curvature are not interchangeable in general, and in vacuum the curvature can be large while $T_{ab}=0$.
+
+\paragraph*{Relation to observations.}
+Proposition~2 is a statement about solutions, not by itself an exclusion.
+Whether it conflicts with observation depends on what the activated dynamics do in $r<r_*$: they might modify the field, change the equilibrium configuration, add effective stress-energy, select a different static solution, or act only during contraction.
+Observables that probe this region and have been analysed with the general-relativistic exterior include stable neutron stars up to $\sim2\,\Msun$~\cite{Antoniadis2013}, pulse-profile modelling of PSR~J0030+0451~\cite{Riley2019,Miller2019}, and the late inspiral of GW170817~\cite{GW170817}, all consistent with general relativity.
+Any class-$\mathcal{C}$ theory meeting the bound would have to reproduce these, with modifications starting at potentials $m/r_*\sim10^{-3}$.
+We do not claim that observations exclude every curvature-triggered bounce; mechanisms in class $\mathcal{C}$ face this specific tension, and those outside it are not addressed.
+
+\paragraph*{What is not excluded.}
+The argument does \emph{not} exclude triggers that depend on other local quantities.
+For example, for $I = R_{abcd}R^{abcd} = 48m^2/r^6$ in Schwarzschild, the gradient invariant $J = \nabla_a I\,\nabla^a I = (1-2m/r)(288m^2)^2/r^{14}$ changes sign at the horizon.
+A local rule could therefore, in principle, distinguish a trapped region from a neutron-star exterior.
+Nor does it exclude non-local triggers, or geometries held open by NEC-violating matter supplied from elsewhere; the latter are constrained by quantum inequalities~\cite{FordRoman1996}.
+Macroscopic traversable wormholes exist in specific beyond-Standard-Model constructions~\cite{MMP2018,MaldacenaMilekhin2021}, but they are not formed by collapse.
+Quantum-gravity effects outside the horizon have been proposed~\cite{Haggard2015}, and it has been argued that quantum effects may prevent trapped surfaces from forming at all~\cite{Brustein2026}.
+The locally triggered models we are aware of (limiting curvature~\cite{FMM1989}, LQG~\cite{AOS2018a}, Planck stars~\cite{RovelliVidotto2014}) bounce at Planckian curvature, consistent with Sec.~\ref{sec:aos}.
+
+%=====================================================================
+\section{Conclusions and limitations}
+
+For the Simpson--Visser black bounce, a prescribed tidal-acceleration bound is decided at the throat for every radial geodesic that reaches it (Proposition~1), and fixes a minimum throat $a_s\propto M^{1/3}$ that is insensitive to the infall energy unless the infall is ultra-relativistic.
+It can be satisfied in the black-bounce regime only for $M>M_c(E)$, with $M_c(1)\approx1.45\times10^{4}\,\Msun$.
+At the minimum throat, exterior deviations scale as $(a_s/m)^2\propto M^{-4/3}$, so for supermassive black holes a throat that meets the bound can be observationally degenerate with Schwarzschild in all observables considered; larger throats produce greater deviations in observables sensitive to $g_{RR}$, depending on measurement precision.
+In the AOS effective interior the local tidal eigenvalue at the transition surface exceeds the bound by about 87 orders of magnitude at every mass.
+Our AOS curvature coefficients at the transition surface reproduce the corrected values of the Note Added to Ref.~\cite{AOS2018a}.
+Theories in class $\mathcal{C}$ that meet the bound cannot reproduce the Schwarzschild exterior of a neutron star out to $\sim2\times10^{3}$\,km (Proposition~2); mechanisms outside that class remain open.
+
+Limitations:
+\begin{itemize}
+\item static, non-rotating, eternal geometries, with no formation or evaporation;
+\item test bodies on radial or comoving geodesics, with an instantaneous acceleration criterion rather than integrated deformation;
+\item eikonal photon-orbit estimates only, not the $\ell=2$ gravitational ringdown;
+\item for AOS, the suggestion that the originally published coefficients correspond to a neglected $\ddot p_b$ term (Appendix~\ref{app:aos}) is an unconfirmed explanation.
+\end{itemize}
+
+%=====================================================================
+\begin{acknowledgments}
+Symbolic and numerical checks, literature searches and drafting were assisted by an AI research assistant (Claude, Anthropic). Every result was checked by independent computation in the accompanying code, and the author takes full responsibility for the content.
+\end{acknowledgments}
+
+\section*{Data and code availability}
+All results are reproduced by the accompanying Python code (SymPy, mpmath, NumPy, SciPy), organised as:
+\texttt{simpson\_visser\_tides.py} (curvature and general-$E$ tidal eigenvalues),
+\texttt{general\_energy\_bounds.py} (Proposition~1, $a_s(E,M)$, $M_c(E)$),
+\texttt{nec\_integrals.py} (both volume measures),
+\texttt{exterior\_observables.py} (deflection, periapsis, Lyapunov exponent),
+\texttt{aos\_convergence.py} (AOS metric functions, exact and large-$m$ quantum parameters, curvature at $\mathcal{T}$, finite-mass convergence, analytic isolation),
+\texttt{aos\_curvature\_symbolic.py} (independent symbolic Riemann check), \texttt{aos\_log\_convergence.py} (asymptotic convergence fits), \texttt{aos\_log\_convergence.py} (asymptotic convergence fits),
+\texttt{generate\_figures.py} (Fig.~\ref{fig:surv}),
+and automated tests for the Schwarzschild limits and curvature identities.
+The AOS scripts use 80--120-digit arithmetic, derivatives taken analytically from Hamilton's equations (checked against numerical differentiation), and tolerances stated in the code.
+Archived at REPOSITORY/DOI.
+
+\appendix
+%=====================================================================
+\section{AOS implementation}
+\label{app:aos}
+\paragraph*{Equations used.}
+We use the metric (2.8) of Ref.~\cite{AOS2018a},
+$ds^2 = -N^2dT^2 + \frac{p_b^2}{|p_c|L_o^2}dx^2 + |p_c|\,d\Omega^2$,
+with lapse $N = \gamma|p_c|^{1/2}\delta_b/\sin(\delta_b b)$ (2.17) and the solutions (2.21)--(2.25), with $\gamma=0.2375$ and $\Delta = 4\sqrt3\pi\gamma\ell_P^2$.
+We consider two choices of the quantum parameters:
+(i) the large-$m$ forms (4.6), $\delta_b = (\sqrt\Delta/(\sqrt{2\pi}\gamma^2 m))^{1/3}$ and $L_o\delta_c = \tfrac12(\gamma\Delta^2/(4\pi^2m))^{1/3}$; and
+(ii) exact roots of the area-gap conditions (4.4)--(4.5), $2\pi\delta_b\delta_c|p_b|_{\mathcal T}=\Delta$ and $4\pi\delta_b^2 p_c|_{\mathcal T}=\Delta$.
+Using the exact relations $p_c|_{\mathcal T}=\gamma m L_o\delta_c$ and $\sin(\delta_c c)\,p_c=\gamma L_o\delta_c m$, these reduce to $s^2-s+\gamma^2\delta_b^2=0$ with $s=\sin(\delta_b b)|_{\mathcal T}$, which reproduces the four roots of Ref.~\cite{AOS2018a}.
+The transition surface is defined operationally as the unique zero of $\dot p_c$, the minimum of $p_c$: $T_{\mathcal T}=\tfrac12\ln(\gamma L_o\delta_c/8m)$.
+The computations use 80--120-digit arithmetic; the solutions satisfy the effective Hamilton equations to $\sim10^{-70}$, and the classical limit reproduces the Schwarzschild Kretschmann scalar to 12 digits.
+
+\paragraph*{Finite-mass convergence.}
+For $m = 10^{3}$--$10^{40}\,\ell_P$ and both choices, the sectional curvatures at $\mathcal{T}$ converge to $(K_{Tx},K_{T\theta}) = (-7,+8)\,\pi/(\gamma^2\Delta)$.
+For the exact roots the approach is a pure power, $8-K_{T\theta}\simeq5.750\,m^{-2/3}$ (in units $\ell_P=1$; deviation $0.012$ at $m=10^4$), stable to seven digits for $m\ge10^{20}$.
+For (4.6) it carries logarithmic factors: a fit over $m=10^{10}$--$10^{40}$ gives $708-K\simeq m^{-4/3}(4.88\ln^2m+20.6\ln m+6.3)$ to relative accuracy $2\times10^{-8}$.
+The $\ln m$ enters through the offset of the $b$-bounce from $\mathcal{T}$, which for (4.6) is of order $\gamma^2\delta_b^2\,T_{\mathcal T}\sim m^{-2/3}\ln m$ and enters the curvature quadratically.
+The corresponding invariants are $R=18$, $R_{ab}R^{ab}=258$, $C_{abcd}C^{abcd}=300$ and $K=708$, in units of $\pi/(\gamma^2\Delta)$ or its square.
+The maximum of $K$ lies within $|\Delta T|\lesssim3\times10^{-3}$ of $T_{\mathcal T}$, and the offset decreases with $m$.
+
+\paragraph*{Analytic isolation.}
+With $u=T-T_{\mathcal T}$, in the large-$m$ limit (where the $b$-bounce coincides with $\mathcal{T}$, $s_{\mathcal T}\to1$), the solutions give $p_c\propto\cosh2u$, $|p_b|\propto\cosh(u/2)$ and $1/N^2|_{\mathcal T}=4\pi/(\gamma^2\Delta)$, with $\dot N=0$ at $\mathcal{T}$.
+For the scale factors $a_x = |p_b|/(\sqrt{p_c}L_o)$ and $a_\theta=\sqrt{p_c}$, the first derivatives vanish at $\mathcal{T}$, so
+\begin{equation}
+\frac{1}{N^2}\frac{\ddot a_x}{a_x}\Big|_{\mathcal T}=\frac{4\pi}{\gamma^2\Delta}\Big(\tfrac14-2\Big)=-\frac{7\pi}{\gamma^2\Delta},\qquad
+\frac{1}{N^2}\frac{\ddot a_\theta}{a_\theta}\Big|_{\mathcal T}=\frac{4\pi}{\gamma^2\Delta}\cdot2=\frac{8\pi}{\gamma^2\Delta}.
+\end{equation}
+The term $\tfrac14$ comes from the time dependence of $|p_b|$ through $\sin(\delta_b b)$.
+These give $R=18$, $R_{ab}R^{ab}=258$, $C_{abcd}C^{abcd}=300$ and $K=708$, the corrected values in the Note Added to Ref.~\cite{AOS2018a} (v4), which revised the originally published (4.13)--(4.16).
+We additionally note that if $p_b$ is held fixed at $\mathcal{T}$ ($\ddot p_b=0$), the first value becomes $-8\pi/(\gamma^2\Delta)$, and the original coefficients $16$, $256$, $1024/3$ and $768$ are reproduced exactly.
+Since $\dot p_b=0$ at $\mathcal{T}$ while $\ddot p_b\neq0$, this omission is a possible explanation of the original values; the historical origin of the discrepancy remains unconfirmed.
+As consistency checks, the limiting values satisfy $K = C_{abcd}C^{abcd} + 2R_{ab}R^{ab} - R^2/3$ ($300+516-108=708$), and two independent pipelines agree: one evaluates the orthonormal sectional curvatures from the scale factors, the other differentiates the metric symbolically with generic functions and substitutes the solutions.
+The tidal estimate of Sec.~\ref{sec:aos} is set by the angular eigenvalue $8\pi/(\gamma^2\Delta)$, which is the same for the original and corrected coefficients.
+
+%=====================================================================
+\begin{thebibliography}{99}
+\bibitem{Penrose1965} R. Penrose, Phys. Rev. Lett. \textbf{14}, 57 (1965).
+\bibitem{Bardeen1968} J. M. Bardeen, in \emph{Proc. GR5} (Tbilisi, 1968), p.~174.
+\bibitem{Hayward2006} S. A. Hayward, Phys. Rev. Lett. \textbf{96}, 031103 (2006).
+\bibitem{FMM1989} V. P. Frolov, M. A. Markov, V. F. Mukhanov, Phys. Lett. B \textbf{216}, 272 (1989).
+\bibitem{AOS2018a} A. Ashtekar, J. Olmedo, P. Singh, Phys. Rev. D \textbf{98}, 126003 (2018), arXiv:1806.02406; corrected coefficients in the Note Added, arXiv:1806.02406v4 (2026).
+\bibitem{AOS2018b} A. Ashtekar, J. Olmedo, P. Singh, Phys. Rev. Lett. \textbf{121}, 241301 (2018), arXiv:1806.00648.
+\bibitem{SV2019} A. Simpson, M. Visser, JCAP \textbf{02}, 042 (2019), arXiv:1812.07114.
+\bibitem{Arora2024} D. Arora, P. Bambhaniya, D. Dey \emph{et al.}, Phys. Dark Univ. \textbf{44}, 101487 (2024), arXiv:2305.08082.
+\bibitem{Crispim2025} T. M. Crispim, M. V. de S. Silva, G. Alencar, D. S\'aez-Chill\'on G\'omez, Eur. Phys. J. C \textbf{85}, 1186 (2025), arXiv:2507.00311.
+\bibitem{Silva2026} M. V. de S. Silva, arXiv:2601.16082 (2026).
+\bibitem{Lhost2026} G. Lhost, O. Ruta, C. Semay, arXiv:2606.03558 (2026).
+\bibitem{VKD2003} M. Visser, S. Kar, N. Dadhich, Phys. Rev. Lett. \textbf{90}, 201102 (2003).
+\bibitem{Nascimento2020} J. R. Nascimento, A. Yu. Petrov, P. J. Porfirio, A. R. Soares, Phys. Rev. D \textbf{102}, 044021 (2020).
+\bibitem{Cardoso2009} V. Cardoso, A. S. Miranda, E. Berti, H. Witek, V. T. Zanchin, Phys. Rev. D \textbf{79}, 064016 (2009).
+\bibitem{Churilova2020} M. S. Churilova, Z. Stuchl\'ik, Class. Quantum Grav. \textbf{37}, 075014 (2020).
+\bibitem{GRAVITY2020} GRAVITY Collaboration, Astron. Astrophys. \textbf{636}, L5 (2020).
+\bibitem{EHT2022} Event Horizon Telescope Collaboration, Astrophys. J. Lett. \textbf{930}, L17 (2022).
+\bibitem{LVK_TGR} LIGO--Virgo--KAGRA Collaboration, Phys. Rev. D \textbf{112}, 084080 (2025), arXiv:2112.06861.
+\bibitem{Antoniadis2013} J. Antoniadis \emph{et al.}, Science \textbf{340}, 1233232 (2013).
+\bibitem{GW170817} B. P. Abbott \emph{et al.}, Phys. Rev. Lett. \textbf{119}, 161101 (2017).
+\bibitem{Riley2019} T. E. Riley \emph{et al.}, Astrophys. J. Lett. \textbf{887}, L21 (2019).
+\bibitem{Miller2019} M. C. Miller \emph{et al.}, Astrophys. J. Lett. \textbf{887}, L24 (2019).
+\bibitem{FordRoman1996} L. H. Ford, T. A. Roman, Phys. Rev. D \textbf{53}, 5496 (1996), gr-qc/9510071.
+\bibitem{MMP2018} J. Maldacena, A. Milekhin, F. Popov, Class. Quantum Grav. \textbf{40}, 155016 (2023), arXiv:1807.04726.
+\bibitem{MaldacenaMilekhin2021} J. Maldacena, A. Milekhin, Phys. Rev. D \textbf{103}, 066007 (2021), arXiv:2008.06618.
+\bibitem{Haggard2015} H. M. Haggard, C. Rovelli, Phys. Rev. D \textbf{92}, 104020 (2015).
+\bibitem{Brustein2026} R. Brustein, A. J. M. Medved, H. Meir, arXiv:2603.24729 (2026).
+\bibitem{RovelliVidotto2014} C. Rovelli, F. Vidotto, Int. J. Mod. Phys. D \textbf{23}, 1442026 (2014).
+\end{thebibliography}
+
+\end{document}
