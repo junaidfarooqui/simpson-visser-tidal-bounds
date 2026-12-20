@@ -1,5 +1,7 @@
 # Code for "Tidal survivability bounds and exterior degeneracy of Simpson–Visser black bounces"
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25461110.svg)](https://doi.org/10.5281/zenodo.25461110)
+
 Author: Junaid Farooqui (ORCID 0009-0006-4990-255X). Reproduces every number and the figure in the paper.
 
 ## Run
