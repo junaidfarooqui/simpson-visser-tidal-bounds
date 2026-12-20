@@ -52,4 +52,9 @@ ax[1].legend(fontsize=8, loc="lower left")
 ax[1].set_title("(b) eikonal photon-orbit Lyapunov shift, $E=1$", fontsize=10)
 fig.tight_layout()
 out = Path(__file__).resolve().parent / "fig1_survival.pdf"
-fig.savefig(out); print(out, f"M_c = {M_c:.4g}")
+# Journal requires Type 1 fonts only: write SVG with text as paths, then convert to a font-free PDF (cairosvg).
+import cairosvg
+matplotlib.rcParams["svg.fonttype"] = "path"
+svg = out.with_suffix(".svg"); fig.savefig(svg)
+cairosvg.svg2pdf(url=str(svg), write_to=str(out)); svg.unlink()
+print(out, f"M_c = {M_c:.4g}")
